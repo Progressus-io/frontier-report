@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-space: #091D46;
+  --color-martian: #D35400;
+  --color-lunar: #2C3E50;
+  --color-stratosphere: #E5E7EB;
+  --color-electric: #00D2FF;
+  --color-absolute-black: #000000;
+  
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #091D46;
+    color: #E5E7EB;
+    line-height: 1.6;
+  }
+
+  /* Custom text selection matching the Electric Oxygen accent */
+  ::selection {
+    background-color: rgba(0, 210, 255, 0.25);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #091D46;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2C3E50;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D35400;
+  }
+}
+
+@layer utilities {
+  .text-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Apple-style Liquid Glass for dark backgrounds */
+  .glassmorphism {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 40%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  /* Specular highlight on top edge — the "liquid" look */
+  .glassmorphism::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.5) 20%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.5) 80%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Subtle inner sheen */
+  .glassmorphism::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 35%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Ensure content sits above the sheen layer */
+  .glassmorphism > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Variant for panels over dark solid backgrounds (less translucent) */
+  .glassmorphism-solid {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(44, 62, 80, 0.7) 0%,
+      rgba(9, 29, 70, 0.8) 100%
+    );
+    backdrop-filter: blur(30px) saturate(120%);
+    -webkit-backdrop-filter: blur(30px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .glassmorphism-solid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 30%,
+      rgba(255, 255, 255, 0.5) 70%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .glassmorphism-solid > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pulse-animation {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .pulse-animation-fast {
+    animation: pulse-fast 1s ease-in-out infinite;
+  }
+
+  /* Scroll-reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Hero stagger entrance */
+  .hero-stagger {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: hero-entrance 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .hero-stagger-1 { animation-delay: 0.15s; }
+  .hero-stagger-2 { animation-delay: 0.35s; }
+  .hero-stagger-3 { animation-delay: 0.55s; }
+  .hero-stagger-4 { animation-delay: 0.75s; }
+
+  /* Scroll progress bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #D35400, #00D2FF);
+    z-index: 9999;
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(211, 84, 0, 0.6);
+  }
+
+  /* Enhanced card hover glow */
+  .hover-glow-electric {
+    transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hover-glow-electric:hover {
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.15),
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .hover-glow-martian {
+    transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hover-glow-martian:hover {
+    box-shadow: 0 0 30px rgba(211, 84, 0, 0.15),
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .table-row-hover:hover {
+    background-color: rgba(0, 210, 255, 0.06);
+    transform: scale(1.005);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulse-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes hero-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

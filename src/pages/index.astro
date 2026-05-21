@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+import Mars100Index from '../components/Mars100Index.astro';
+import MissionCards from '../components/MissionCards.astro';
+import TelemetryDeck from '../components/TelemetryDeck.astro';
+import LatestReports from '../components/LatestReports.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Navigation />
+  <main class="pt-16">
+    <Hero />
+    <Mars100Index />
+    <MissionCards />
+    <TelemetryDeck />
+    <LatestReports />
+    <CTABanner />
+  </main>
+  <Footer />
+</Layout>

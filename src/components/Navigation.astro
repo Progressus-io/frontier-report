@@ -1,0 +1,92 @@
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-transparent">
+  <div class="max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#" class="font-heading font-bold text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-widest" style="letter-spacing: 0.1em;">
+        FRONTIER REPORT
+      </a>
+      
+      <button id="mobile-menu-toggle" class="lg:hidden p-2 text-stratosphere hover:text-electric" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#moon" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider">MOON</a>
+        <a href="#mars" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider">MARS</a>
+        <a href="#beyond" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider">BEYOND</a>
+        <a href="#index" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider">INDEX</a>
+        <a href="#telemetry" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider">TELEMETRY</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden lg:hidden absolute top-16 left-0 right-0 glassmorphism border-t-0">
+    <div class="flex flex-col px-4 py-6 gap-4">
+      <a href="#moon" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider py-2">MOON</a>
+      <a href="#mars" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider py-2">MARS</a>
+      <a href="#beyond" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider py-2">BEYOND</a>
+      <a href="#index" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider py-2">INDEX</a>
+      <a href="#telemetry" class="font-heading text-sm text-uppercase text-stratosphere hover:text-electric transition-colors duration-200 tracking-wider py-2">TELEMETRY</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-transparent {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .nav-glass {
+    background: linear-gradient(180deg, rgba(9, 29, 70, 0.7) 0%, rgba(9, 29, 70, 0.5) 100%);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  }
+  
+  .nav-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 20%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.5) 80%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const nav = document.getElementById('main-nav');
+  
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+  
+  // Scroll detection for glassmorphism transition
+  function handleScroll() {
+    if (!nav) return;
+    const scrollY = window.scrollY;
+    const heroHeight = window.innerHeight * 0.5; // Trigger at 50vh
+    
+    if (scrollY > heroHeight) {
+      nav.classList.remove('nav-transparent');
+      nav.classList.add('nav-glass');
+    } else {
+      nav.classList.remove('nav-glass');
+      nav.classList.add('nav-transparent');
+    }
+  }
+  
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  // Initial check
+  handleScroll();
+</script>

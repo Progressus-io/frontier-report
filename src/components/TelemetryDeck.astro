@@ -1,0 +1,92 @@
+<section id="telemetry" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-absolute-black"></div>
+  <div class="absolute inset-0 opacity-25" style={`background-image: url('${import.meta.env.BASE_URL}images/deep-space-bg.jpg'); background-size: cover; background-position: center;`}></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-absolute-black via-transparent to-absolute-black"></div>
+  <div class="absolute inset-0" style="opacity: 0.04; background-image: linear-gradient(rgba(44, 62, 80, 1) 1px, transparent 1px), linear-gradient(90deg, rgba(44, 62, 80, 1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-stratosphere text-uppercase mb-4 tracking-wider">
+        FLIGHT DECK
+      </h2>
+      <p class="font-body font-light text-stratosphere/60 max-w-xl mx-auto">
+        Real-time mission countdown and system status.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto reveal reveal-delay-1">
+      <div class="glassmorphism p-12 mb-16">
+        <div class="text-center">
+          <p class="font-mono text-sm text-stratosphere/50 text-uppercase tracking-wider mb-4">NEXT LAUNCH WINDOW</p>
+          <div id="countdown" class="font-mono text-6xl md:text-8xl text-stratosphere tracking-wider">
+            T-MINUS 04 : 12 : 33
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal reveal-delay-2">
+        <div class="glassmorphism p-6 hover-glow-electric">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-3 h-3 bg-electric rounded-full pulse-animation"></span>
+            <span class="font-mono text-xs text-electric text-uppercase tracking-wider">OPERATIONAL</span>
+          </div>
+          <p class="font-heading font-semibold text-lg text-stratosphere text-uppercase tracking-wider">LUNAR BASE</p>
+          <p class="font-mono text-xs text-stratosphere/50 mt-2">STATUS: NOMINAL</p>
+        </div>
+
+        <div class="glassmorphism p-6 hover-glow-martian">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-3 h-3 bg-martian rounded-full pulse-animation-fast"></span>
+            <span class="font-mono text-xs text-martian text-uppercase tracking-wider">EN ROUTE</span>
+          </div>
+          <p class="font-heading font-semibold text-lg text-stratosphere text-uppercase tracking-wider">MARS TRANSIT</p>
+          <p class="font-mono text-xs text-stratosphere/50 mt-2">ETA: 847 HOURS</p>
+        </div>
+
+        <div class="glassmorphism p-6 hover-glow-electric">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-3 h-3 bg-electric rounded-full pulse-animation"></span>
+            <span class="font-mono text-xs text-electric text-uppercase tracking-wider">ACTIVE</span>
+          </div>
+          <p class="font-heading font-semibold text-lg text-stratosphere text-uppercase tracking-wider">DEEP SPACE</p>
+          <p class="font-mono text-xs text-stratosphere/50 mt-2">NETWORK: ONLINE</p>
+        </div>
+
+        <div class="glassmorphism p-6 hover-glow-electric">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-3 h-3 bg-electric rounded-full pulse-animation"></span>
+            <span class="font-mono text-xs text-electric text-uppercase tracking-wider">ACTIVE</span>
+          </div>
+          <p class="font-heading font-semibold text-lg text-stratosphere text-uppercase tracking-wider">GROUND CTRL</p>
+          <p class="font-mono text-xs text-stratosphere/50 mt-2">UPLINK: STABLE</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function updateCountdown() {
+    const countdownEl = document.getElementById('countdown');
+    if (!countdownEl) return;
+    
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(4, 12, 33, 0);
+    
+    const diff = tomorrow - now;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    const h = String(hours).padStart(2, '0');
+    const m = String(minutes).padStart(2, '0');
+    const s = String(seconds).padStart(2, '0');
+    
+    countdownEl.textContent = `T-MINUS ${h} : ${m} : ${s}`;
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>

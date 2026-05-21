@@ -1,0 +1,44 @@
+<section id="cta" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-deep-space"></div>
+  <div class="absolute inset-0 opacity-20" style={`background-image: url('${import.meta.env.BASE_URL}images/hero-bg.jpg'); background-size: cover; background-position: center;`}></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-deep-space via-transparent to-deep-space"></div>
+  <div class="absolute left-0 top-0 bottom-0 w-1 bg-martian/60"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="glassmorphism p-16 lg:p-24 text-center max-w-4xl mx-auto reveal">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-stratosphere text-uppercase mb-6 tracking-wider">
+        STAY AHEAD OF THE CURVE
+      </h2>
+      <p class="font-body font-light text-stratosphere/70 mb-12 max-w-xl mx-auto">
+        Get weekly frontier intelligence delivered to your inbox.
+      </p>
+      
+      <form id="newsletter-form" class="flex flex-col sm:flex-row items-center gap-4 max-w-lg mx-auto">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <input type="email" placeholder="Enter your email address" required class="flex-1 px-6 py-4 bg-lunar border border-lunar rounded-4px font-mono text-sm text-stratosphere placeholder-stratosphere/40 focus:outline-none focus:border-electric transition-all duration-200" />
+          <button type="submit" class="px-8 py-4 bg-martian text-stratosphere font-heading font-bold text-sm text-uppercase tracking-wider rounded-4px hover:brightness-110 hover:scale-[1.02] transition-all duration-200">
+            SUBSCRIBE
+          </button>
+        </div>
+        <p id="form-message" class="font-mono text-xs text-electric hidden"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form');
+  const message = document.getElementById('form-message');
+  
+  if (form && message) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      if (input && input.value) {
+        message.textContent = 'SUBSCRIPTION CONFIRMED';
+        message.classList.remove('hidden');
+        input.value = '';
+      }
+    });
+  }
+</script>

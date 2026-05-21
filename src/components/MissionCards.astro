@@ -1,0 +1,103 @@
+<section id="mission-cards" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-deep-space"></div>
+  <div class="absolute inset-0 opacity-20" style={`background-image: url('${import.meta.env.BASE_URL}images/deep-space-bg.jpg'); background-size: cover; background-position: center;`}></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-deep-space via-transparent to-deep-space"></div>
+  <div class="absolute left-0 top-0 bottom-0 w-1 bg-martian/60" style="z-index: 0;"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-stratosphere text-uppercase mb-4 tracking-wider">
+        THE TRAJECTORY
+      </h2>
+      <p class="font-body font-light text-stratosphere/60 max-w-xl mx-auto">
+        Our coverage spans from lunar operations to deep space exploration.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <article class="glassmorphism overflow-hidden group hover:-translate-y-1 hover-glow-electric reveal reveal-delay-1" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/moon.jpg`} alt="Moon surface" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-mono text-xs text-electric text-uppercase tracking-wider">MOON</span>
+            <span class="w-2 h-2 bg-electric rounded-full pulse-animation"></span>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-stratosphere text-uppercase mb-3 tracking-wider">
+            SELENE OPERATIONS
+          </h3>
+          <div class="font-mono text-xs text-stratosphere/50 mb-4 space-x-2">
+            <p>DISTANCE: 384,400 KM</p>
+            <p>MISSIONS: 142</p>
+          </div>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed mb-6">
+            Active monitoring of lunar base stations, mining operations, and communication relays. Real-time data from selene surface activities.
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 font-heading text-sm text-electric text-uppercase tracking-wider hover:gap-3 transition-all duration-200">
+            READ REPORT
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="glassmorphism overflow-hidden group hover:-translate-y-1 hover-glow-martian reveal reveal-delay-2" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/mars.jpg`} alt="Mars surface" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-mono text-xs text-martian text-uppercase tracking-wider">MARS</span>
+            <span class="w-2 h-2 bg-martian rounded-full pulse-animation"></span>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-stratosphere text-uppercase mb-3 tracking-wider">
+            ARES MARKET DYNAMICS
+          </h3>
+          <div class="font-mono text-xs text-stratosphere/50 mb-4">
+            <p>DISTANCE: 225 MIL KM</p>
+            <p>ACTIVE ROVERS: 28</p>
+          </div>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed mb-6">
+            Martian economic indicators, surface operations, and colonization progress. Track the red planet economy in real-time.
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 font-heading text-sm text-martian text-uppercase tracking-wider hover:gap-3 transition-all duration-200">
+            READ REPORT
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="glassmorphism overflow-hidden group hover:-translate-y-1 hover-glow-electric reveal reveal-delay-3" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/deep-space-bg.jpg`} alt="Deep space" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-mono text-xs text-stratosphere text-uppercase tracking-wider">BEYOND</span>
+            <span class="w-2 h-2 bg-stratosphere/50 rounded-full"></span>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-stratosphere text-uppercase mb-3 tracking-wider">
+            BEYOND EARTH INITIatives
+          </h3>
+          <div class="font-mono text-xs text-stratosphere/50 mb-4">
+            <p>DISTANCE: VARIABLE</p>
+            <p>ACTIVE PROBES: 7</p>
+          </div>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed mb-6">
+            Deep space ventures, asteroid mining operations, and outer planet exploration missions. The final frontier of human expansion.
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 font-heading text-sm text-stratosphere text-uppercase tracking-wider hover:gap-3 transition-all duration-200">
+            READ REPORT
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

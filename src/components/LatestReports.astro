@@ -1,0 +1,83 @@
+<section id="reports" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-deep-space"></div>
+  <div class="absolute inset-0 opacity-15" style={`background-image: url('${import.meta.env.BASE_URL}images/deep-space-bg.jpg'); background-size: cover; background-position: center;`}></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-deep-space via-transparent to-deep-space"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-stratosphere text-uppercase mb-4 tracking-wider">
+        MISSION LOGS
+      </h2>
+      <p class="font-body font-light text-stratosphere/60 max-w-xl mx-auto">
+        Latest reports from across the frontier.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <article class="group glassmorphism overflow-hidden rounded-4px hover:-translate-y-1 hover-glow-electric transition-all duration-300 cursor-pointer reveal reveal-delay-1" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[16/9] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/report-1.jpg`} alt="Lunar mission" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 bg-electric/20 text-electric font-mono text-xs text-uppercase tracking-wider rounded-4px">
+              MOON
+            </span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-stratosphere mb-3 leading-tight group-hover:text-electric transition-colors duration-200">
+            Selene Base Alpha: Mining Operations Resume
+          </h3>
+          <p class="font-mono text-xs text-stratosphere/50 mb-4">MAR 15, 2026 | 4 MIN READ</p>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed">
+            Surface mining operations at the lunar south pole have resumed after a successful power systems upgrade...
+          </p>
+        </div>
+      </article>
+
+      <article class="group glassmorphism overflow-hidden rounded-4px hover:-translate-y-1 hover-glow-martian transition-all duration-300 cursor-pointer reveal reveal-delay-2" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[16/9] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/report-2.jpg`} alt="Mars mission" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 bg-martian/20 text-martian font-mono text-xs text-uppercase tracking-wider rounded-4px">
+              MARS
+            </span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-stratosphere mb-3 leading-tight group-hover:text-martian transition-colors duration-200">
+            Ares Colony: Population Milestone Reached
+          </h3>
+          <p class="font-mono text-xs text-stratosphere/50 mb-4">MAR 14, 2026 | 6 MIN READ</p>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed">
+            The Ares Mars colony has reached 1,000 active residents. Infrastructure expansion plans are now being finalized...
+          </p>
+        </div>
+      </article>
+
+      <article class="group glassmorphism overflow-hidden rounded-4px hover:-translate-y-1 hover-glow-electric transition-all duration-300 cursor-pointer reveal reveal-delay-3" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="aspect-[16/9] overflow-hidden">
+          <img src={`${import.meta.env.BASE_URL}images/hero-bg.jpg`} alt="Deep space" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 bg-stratosphere/20 text-stratosphere font-mono text-xs text-uppercase tracking-wider rounded-4px">
+              BEYOND
+            </span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-stratosphere mb-3 leading-tight group-hover:text-stratosphere transition-colors duration-200">
+            Titan Probe: Atmosphere Scan Complete
+          </h3>
+          <p class="font-mono text-xs text-stratosphere/50 mb-4">MAR 12, 2026 | 8 MIN READ</p>
+          <p class="font-body font-light text-sm text-stratosphere/70 leading-relaxed">
+            The Titan atmospheric probe has completed its 847th survey sweep, returning valuable data on hydrocarbon compositions...
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rounded-4px {
+    border-radius: 4px;
+  }
+</style>
